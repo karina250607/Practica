@@ -1,0 +1,258 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7B93073E-2CFD-465F-917E-8E9D2A8EFC1A}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Practica</RootNamespace>
+    <AssemblyName>Practica</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+    <ApplicationIcon>..\Installer\autocar.ico</ApplicationIcon>
+    <MySqlDataPath Condition="'$(MySqlDataPath)' == '' and Exists('C:\Program Files (x86)\MySQL\MySQL Connector NET 9.7\MySql.Data.dll')">C:\Program Files (x86)\MySQL\MySQL Connector NET 9.7\MySql.Data.dll</MySqlDataPath>
+    <MySqlDataPath Condition="'$(MySqlDataPath)' == ''">lib\MySql.Data.dll</MySqlDataPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MySql.Data">
+      <HintPath>$(MySqlDataPath)</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Application\ConnectionSettings.cs" />
+    <Compile Include="Application\Database.cs" />
+    <Compile Include="Application\Catalog.cs" />
+    <Compile Include="Application\DealershipService.cs" />
+    <Compile Include="Application\Ui.cs" />
+    <Compile Include="Application\ConnectionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Application\RecordForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Application\OrderForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Application\DiscountForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Application\SaleQuote.cs" />
+    <Compile Include="Application\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Application\Export.cs" />
+    <Compile Include="Application\Auth.cs" />
+    <Compile Include="Application\Accounts.cs" />
+    <Compile Include="Application\Access.cs" />
+    <Compile Include="Application\LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Session.cs" />
+    <Compile Include="Application\Input.cs" />
+    <Compile Include="Application\OfficeFiles.cs" />
+    <Compile Include="Application\Importer.cs" />
+    <Compile Include="Application\Backup.cs" />
+    <Compile Include="Application\DemoData.cs" />
+    <EmbeddedResource Include="Database\schema.sql" />
+    <EmbeddedResource Include="..\Installer\autocar.ico">
+      <LogicalName>autocar.ico</LogicalName>
+    </EmbeddedResource>
+    <Content Include="lib\*.dll" Exclude="lib\MySql.Data.dll">
+      <Link>%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="lib\licenses\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Compile Include="ГлавнаяФорма.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ГлавнаяФорма.Designer.cs">
+      <DependentUpon>ГлавнаяФорма.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Клиенты.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Клиенты.Designer.cs">
+      <DependentUpon>Клиенты.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Отчеты.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Отчеты.Designer.cs">
+      <DependentUpon>Отчеты.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Поставки.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Поставки.Designer.cs">
+      <DependentUpon>Поставки.cs</DependentUpon>
+    </Compile>
+    <Compile Include="УчетАвтомобилей.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="УчетАвтомобилей.Designer.cs">
+      <DependentUpon>УчетАвтомобилей.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Авторизация.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Авторизация.Designer.cs">
+      <DependentUpon>Авторизация.cs</DependentUpon>
+    </Compile>
+    <Compile Include="МенюАдминистратора.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="МенюАдминистратора.Designer.cs">
+      <DependentUpon>МенюАдминистратора.cs</DependentUpon>
+    </Compile>
+    <Compile Include="МенюТовароведа.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="МенюТовароведа.Designer.cs">
+      <DependentUpon>МенюТовароведа.cs</DependentUpon>
+    </Compile>
+    <Compile Include="МенюПродавца.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="МенюПродавца.Designer.cs">
+      <DependentUpon>МенюПродавца.cs</DependentUpon>
+    </Compile>
+    <Compile Include="УчетЗаказов.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="УчетЗаказов.Designer.cs">
+      <DependentUpon>УчетЗаказов.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ПросмотрАвтомобилей.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ПросмотрАвтомобилей.Designer.cs">
+      <DependentUpon>ПросмотрАвтомобилей.cs</DependentUpon>
+    </Compile>
+    <Compile Include="УчетСотрудников.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="УчетСотрудников.Designer.cs">
+      <DependentUpon>УчетСотрудников.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Чек-договор.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Чек-договор.Designer.cs">
+      <DependentUpon>Чек-договор.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="ГлавнаяФорма.resx">
+      <DependentUpon>ГлавнаяФорма.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Клиенты.resx">
+      <DependentUpon>Клиенты.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Отчеты.resx">
+      <DependentUpon>Отчеты.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Поставки.resx">
+      <DependentUpon>Поставки.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ПросмотрАвтомобилей.resx">
+      <DependentUpon>ПросмотрАвтомобилей.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="УчетСотрудников.resx">
+      <DependentUpon>УчетСотрудников.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="УчетАвтомобилей.resx">
+      <DependentUpon>УчетАвтомобилей.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Авторизация.resx">
+      <DependentUpon>Авторизация.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="МенюАдминистратора.resx">
+      <DependentUpon>МенюАдминистратора.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="МенюТовароведа.resx">
+      <DependentUpon>МенюТовароведа.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="МенюПродавца.resx">
+      <DependentUpon>МенюПродавца.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="УчетЗаказов.resx">
+      <DependentUpon>УчетЗаказов.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="Чек-договор.resx">
+      <DependentUpon>Чек-договор.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Снимок.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Снимок2.PNG" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="CheckMySqlDll" BeforeTargets="ResolveReferences" Condition="!Exists('$(MySqlDataPath)')">
+    <Error Text="Не найдена MySql.Data.dll. Укажите путь: /p:MySqlDataPath=полный_путь_к_DLL или положите DLL в Practica\lib." />
+  </Target>
+</Project>

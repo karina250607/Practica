@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Practica.Tests</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+    <OutputPath>bin\</OutputPath>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="MySql.Data"><HintPath>..\Practica\lib\MySql.Data.dll</HintPath><Private>True</Private></Reference>
+    <ProjectReference Include="..\Practica\Practica.csproj"><Project>{7B93073E-2CFD-465F-917E-8E9D2A8EFC1A}</Project><Name>Practica</Name></ProjectReference>
+    <Compile Include="SmokeTests.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="CopyDependencies" AfterTargets="Build">
+    <ItemGroup><RuntimeDll Include="..\Practica\bin\$(Configuration)\*.dll" /></ItemGroup>
+    <Copy SourceFiles="@(RuntimeDll)" DestinationFolder="$(OutputPath)" />
+  </Target>
+</Project>
