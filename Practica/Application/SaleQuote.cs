@@ -19,6 +19,7 @@ namespace Practica
             var amounts = prices.ToArray();
 
             BasePrice = amounts.Sum();
+
             UsesSavedTotal = savedTotal.HasValue;
             Discount = savedTotal.HasValue
 

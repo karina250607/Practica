@@ -32,10 +32,12 @@ namespace Practica
         {
             RequireSpec(spec);
             var values = new Dictionary<string, object>();
+
             foreach (var field in spec.Fields)
             {
                 if (!input.ContainsKey(field.Column) || input[field.Column] == null || input[field.Column] == DBNull.Value)
                     throw new InvalidOperationException("Заполните поле «" + field.Caption + "».");
+
                 object value = input[field.Column];
                 if (field.Kind == FieldKind.Money)
                 {
@@ -55,13 +57,16 @@ namespace Practica
                     if (text.Length == 0 || text.Length > 45 || text.Any(char.IsControl))
                         throw new InvalidOperationException("«" + field.Caption + "»: от 1 до 45 символов, без переносов строк.");
                     if (field.Kind == FieldKind.Choice && !field.Choices.Contains(text))
+
                         throw new InvalidOperationException("Выберите значение «" + field.Caption + "» из списка.");
                     if (field.Column == "phone" && !Regex.IsMatch(text, @"\A[+\d()\s-]{5,45}\z"))
                         throw new InvalidOperationException("Телефон: цифры, пробелы, +, скобки и дефис; минимум 5 символов.");
+
                     if (spec == Catalog.Employees && field.Column == "full_name")
                     {
                         if (!Regex.IsMatch(text, @"\A[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*(?: +[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*){1,2}\z"))
                             throw new InvalidOperationException("Введите фамилию и имя сотрудника, затем отчество при наличии.");
+
                         text = Input.FioText(string.Join(" ", text.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries)));
                     }
                     if (field.Column == "vin-code")
