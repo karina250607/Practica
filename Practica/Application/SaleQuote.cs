@@ -18,10 +18,13 @@ namespace Practica
         {
             var amounts = prices.ToArray();
             BasePrice = amounts.Sum();
+
             UsesSavedTotal = savedTotal.HasValue;
             Discount = savedTotal.HasValue
+
                 ? BasePrice - savedTotal.Value
                 : amounts.Where(price => price > DiscountThreshold)
+
                     .Sum(price => Math.Round(price * DiscountRate, 2, MidpointRounding.AwayFromZero));
         }
     }
