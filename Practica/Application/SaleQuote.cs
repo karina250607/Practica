@@ -17,11 +17,14 @@ namespace Practica
         public SaleQuote(IEnumerable<decimal> prices, decimal? savedTotal = null)
         {
             var amounts = prices.ToArray();
+
             BasePrice = amounts.Sum();
             UsesSavedTotal = savedTotal.HasValue;
             Discount = savedTotal.HasValue
+
                 ? BasePrice - savedTotal.Value
                 : amounts.Where(price => price > DiscountThreshold)
+
                     .Sum(price => Math.Round(price * DiscountRate, 2, MidpointRounding.AwayFromZero));
         }
     }

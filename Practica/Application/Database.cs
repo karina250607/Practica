@@ -108,6 +108,7 @@ namespace Practica
                             command.ExecuteNonQuery();
 
                     }
+
                     catch (MySqlException ex) when (ex.Number == 1060)
                     {
 
