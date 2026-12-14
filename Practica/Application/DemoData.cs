@@ -10,8 +10,11 @@ namespace Practica
         public sealed class Result
         {
             public int Orders { get; set; }
+
             public int Cars { get; set; }
+
             public List<string> Users { get; } = new List<string>();
+
         }
 
         private static readonly string[] Surnames = { "Иванов", "Петров", "Сидорова", "Кузнецов", "Смирнова", "Попов", "Васильева", "Соколов", "Михайлова", "Новиков", "Федорова", "Морозов", "Волкова", "Алексеев", "Лебедева", "Семенов", "Егорова", "Павлов", "Козлова", "Степанов" };
