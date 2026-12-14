@@ -36,17 +36,21 @@ namespace Practica
         public static Result Seed(DealershipService service, int orders)
         {
             int employee = Session.UserId;
+
             if (employee <= 0) throw new InvalidOperationException("Войдите в систему под учетной записью администратора.");
             var random = new Random();
             var result = new Result();
             EnsureUsers(service, result);
+
             EnsureSuppliers(service);
             EnsureModels(service);
             var deliveries = EnsureDeliveries(service, random);
             var models = Ids(service.Db.Query(Catalog.ModelLookup));
+
             var clients = AddClients(service, Math.Max(orders, 20), random);
             if (deliveries.Count == 0 || models.Count == 0 || clients.Count == 0)
                 throw new InvalidOperationException("Не удалось подготовить справочники для демонстрационных данных.");
+
             // Оставляем автомобили в наличии, чтобы после загрузки можно было показать оформление продажи.
             decimal[] stockPrices = { 1750000m, 2000000m, 2450000m, 3100000m };
             for (int i = 0; i < stockPrices.Length; i++)
