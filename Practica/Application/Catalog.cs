@@ -13,7 +13,9 @@ namespace Practica
         public string LookupSql { get; }
         public string[] Choices { get; }
         public FieldSpec(string column, string caption, FieldKind kind = FieldKind.Text,
+
             string lookupSql = null, params string[] choices)
+
         { Column = column; Caption = caption; Kind = kind; LookupSql = lookupSql; Choices = choices; }
     }
 
@@ -21,6 +23,7 @@ namespace Practica
     {
         public string Table { get; }
         public string Key { get; }
+
         public string Caption { get; }
         public string Hint { get; }
         public string SelectSql { get; }

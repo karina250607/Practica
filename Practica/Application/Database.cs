@@ -106,6 +106,7 @@ namespace Practica
                         using (var command = Command(connection, "ALTER TABLE `Employees` ADD COLUMN `full_name` VARCHAR(45) NULL AFTER `idEmployee`"))
                             command.ExecuteNonQuery();
                     }
+
                     catch (MySqlException ex) when (ex.Number == 1060)
                     {
                         // Другой экземпляр уже добавил колонку после проверки схемы.
