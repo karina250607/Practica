@@ -108,7 +108,7 @@ namespace Practica
                     }
                     catch (MySqlException ex) when (ex.Number == 1060)
                     {
-                        // Другой экземпляр уже добавил колонку после проверки схемы.
+                        // Другой экземпляр уже добавил колонку после проверки схемы. Требование права.
                     }
                     catch (MySqlException ex) when (ex.Number == 1142)
                     {
